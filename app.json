@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Rowerowy Plan",
+    "slug": "rowerowy-plan",
+    "scheme": "rowerowyplan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/rowerowy-plan-icon.png",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "pl.rowerowyplan.app",
+      "versionCode": 1,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "POST_NOTIFICATIONS",
+        "WAKE_LOCK"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#D8EFE5",
+        "foregroundImage": "./assets/rowerowy-plan-icon.png"
+      },
+      "predictiveBackGestureEnabled": true
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Rowerowy Plan używa GPS do zapisywania trasy, dystansu i prędkości także przy zgaszonym ekranie.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/notification-icon.png"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "ride-reminders",
+          "icon": "./assets/notification-icon.png",
+          "color": "#0C6049"
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": [
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Rowerowy Plan łączy się z pulsometrem, miernikiem mocy oraz czujnikami prędkości i kadencji."
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "privacy": "Dane treningowe pozostają lokalnie na urządzeniu."
+    }
+  }
+}
