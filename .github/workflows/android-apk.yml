@@ -1,0 +1,67 @@
+name: Zbuduj Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'App.tsx'
+      - 'app.json'
+      - 'index.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
+      - 'assets/**'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  build:
+    name: Testy i APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Zainstaluj zależności
+        run: npm ci
+
+      - name: Sprawdź obliczenia i typy
+        run: |
+          npm test
+          npm run typecheck
+
+      - name: Wygeneruj projekt Android
+        env:
+          CI: '1'
+        run: npx expo prebuild --platform android
+
+      - name: Zbuduj instalator
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Nadaj czytelną nazwę
+        run: cp android/app/build/outputs/apk/release/app-release.apk Rowerowy-Plan-v1.0.0.apk
+
+      - name: Udostępnij APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rowerowy-Plan-Android
+          path: Rowerowy-Plan-v1.0.0.apk
+          if-no-files-found: error
+          retention-days: 14
